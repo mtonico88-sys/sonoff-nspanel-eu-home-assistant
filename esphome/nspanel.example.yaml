@@ -1,0 +1,38 @@
+# Konfigurationsvorlage für ein Sonoff NSPanel EU, empfohlen über NSPanel Easy.
+# Quelle/Vorbild: Installationsanleitung von NSPanel Easy (MIT, Edward Firmo):
+#   https://edwardtfn.github.io/NSPanel-Easy/  und  https://github.com/edwardtfn/NSPanel-Easy
+# ACHTUNG: Das ist eine Vorlage für den empfohlenen Weg, keine Kopie unserer produktiven
+# Datei (die ist nicht dokumentiert; welche Firmware auf dem Panel läuft, ist nicht bestätigt).
+# Prüfe vor dem Einsatz die aktuelle Upstream-Version (Substitutions und Dateinamen ändern sich).
+# Keine echten Zugangsdaten hier eintragen, nur !secret-Verweise (siehe secrets.example.yaml).
+
+substitutions:
+  # --- Einstellungen: anpassen ---
+  device_name: "nspanel-wohnzimmer"           # Platzhalter. Eindeutiger Gerätename (klein, ohne Leerzeichen)
+  friendly_name: "NSPanel Wohnzimmer"         # Platzhalter. Anzeigename in Home Assistant
+  wifi_ssid: !secret wifi_ssid
+  wifi_password: !secret wifi_password
+  api_encryption_key: !secret api_encryption_key_panel_1
+  ota_encryption: true                        # OTA-Updates mit dem API-Schlüssel verschlüsseln
+  language: de                                # Sprachcode, siehe Upstream-Doku "Localization"
+  boot_sound: false
+  upload_tft_automatically: true              # Display-Datei beim ersten Start automatisch hochladen
+
+  # --- Optionale Add-ons (nur einkommentieren, wenn du sie brauchst) ---
+  # heater_relay: "1"                         # Climate-Add-on: "1" oder "2"
+
+# Eigene Anpassungen (laut Upstream hier einfügen):
+##### My customization - Start #####
+##### My customization - End #####
+
+packages:
+  remote_package:
+    url: https://github.com/edwardtfn/NSPanel-Easy
+    ref: latest                               # Besser eine feste Version eintragen, wenn du Updates kontrollieren willst
+    refresh: 300s
+    files:
+      - nspanel_esphome.yaml                  # Basispaket
+      # Optionale Add-ons:
+      # - esphome/nspanel_esphome_addon_cover.yaml          # Rollladen/Vorhang direkt am Panel
+      # - esphome/nspanel_esphome_addon_climate_heat.yaml   # lokaler Thermostat (Heizung)
+      # - esphome/nspanel_esphome_addon_display_light.yaml  # Display als Licht in Home Assistant
